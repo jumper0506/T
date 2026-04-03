@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주 최강 구구단 대모험!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 전체 폭죽용 캔버스 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <div id="app" class="app-container">
+    
+    <!-- 화면 1: 시작 화면 -->
+    <section id="screen-start" class="screen active">
+      <div class="stars"></div>
+      <h1 class="bounce-title">우주 최강<br>구구단 대모험!</h1>
+      <p class="subtitle">외계인 물리치고 지구를 구하자!</p>
+      <button class="btn btn-start" onclick="goToScreen('screen-select')">🚀 게임 시작! 🚀</button>
+    </section>
+
+    <!-- 화면 2: 단수 선택 화면 -->
+    <section id="screen-select" class="screen hidden">
+      <h2>몇 단을 박살낼까?!</h2>
+      <div class="grid-container">
+        <!-- JS로 2단~9단 버튼 자동 생성 -->
+        <div id="level-buttons"></div>
+      </div>
+      <button class="btn btn-random" onclick="startGame('random')">🔥 지옥맛 랜덤 섞기 🔥</button>
+    </section>
+
+    <!-- 화면 3: 플레이(문제 풀이) 화면 -->
+    <section id="screen-play" class="screen hidden">
+      <div class="top-bar">
+        <div class="progress-container">
+          <div id="progress-bar"></div>
+        </div>
+        <div id="question-count">1 / 10</div>
+      </div>
+      
+      <div id="question-box" class="question-box">
+        <span id="question-text">7 x 8 = ?</span>
+      </div>
+
+      <div class="answers-container">
+        <button class="btn-answer" onclick="checkAnswer(0)" id="ans-0">15</button>
+        <button class="btn-answer" onclick="checkAnswer(1)" id="ans-1">56</button>
+        <button class="btn-answer" onclick="checkAnswer(2)" id="ans-2">49</button>
+        <button class="btn-answer" onclick="checkAnswer(3)" id="ans-3">64</button>
+      </div>
+
+      <div id="feedback-msg" class="feedback-msg hidden">정답!</div>
+    </section>
+
+    <!-- 화면 4: 결과 화면 -->
+    <section id="screen-result" class="screen hidden">
+      <h2>🎉 결과 발표 🎉</h2>
+      <div class="score-display">
+        <span id="final-score">100</span>점
+      </div>
+      <p id="result-message" class="result-message">천재 만재! 아인슈타인도 통곡할 실력!</p>
+      <button class="btn btn-restart" onclick="goToScreen('screen-select')">🔄 다시 도전하기 🔄</button>
+      <button class="btn btn-home" onclick="goToScreen('screen-start')">🏠 처음으로 🏠</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
